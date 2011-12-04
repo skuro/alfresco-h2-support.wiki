@@ -1,0 +1,1 @@
+Welcome to the alfresco-h2-support wiki!
