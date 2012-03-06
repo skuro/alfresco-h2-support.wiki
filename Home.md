@@ -35,3 +35,76 @@ tested versions of Alfresco and the correspondent module versions:
     </tr>
   </tbody>
 </table>
+
+
+Usage scenario
+--------------
+
+If you have a custom AMP project created using the [Maven Alfresco Archetypes](code.google.com/p/maven-alfresco-archetypes/) it will directly use this module when running e.g. `mvn integration-test -Pwebapp`.
+
+If you have a custom Alfresco WAR project, and you want to start it on a Jetty and make use of H2, you will need to:
+
+ * add the following `jetty-env.xml` file to `src/test/webapp`:
+
+`
+
+    <?xml version="1.0"?>
+    <!DOCTYPE Configure PUBLIC "-//Mort Bay Consulting//DTD Configure//EN" "http://jetty.mortbay.org/configure.dtd">
+
+    <Configure class="org.mortbay.jetty.webapp.WebAppContext">
+
+    <New id="myDataSource"
+         class="org.mortbay.jetty.plus.naming.Resource">
+        <Arg>jdbc/dataSource</Arg>
+        <Arg>
+            <New class="org.h2.jdbcx.JdbcDataSource">
+                <Set name="URL">jdbc:h2:${alfresco.data.location}/h2_data/${alfresco.db.name}</Set>
+                <Set name="User">${alfresco.db.username}</Set>
+                <Set name="Password">${alfresco.db.password}</Set>
+            </New>
+        </Arg>
+    </New>
+
+    </Configure>
+
+
+* add the following snippet to your POM to start a jetty instance as part of the `integration test` phase on port 9090:
+
+                    <plugin>
+                        <groupId>org.mortbay.jetty</groupId>
+                        <artifactId>maven-jetty-plugin</artifactId>
+                        <version>6.1.26</version>
+                        <executions>
+                            <!-- Runs jetty when 'integration-test' phase is called -->
+                            <execution>
+                                <id>it</id>
+                                <phase>integration-test</phase>
+                                <goals>
+                                    <goal>run-exploded</goal>
+                                </goals>
+                                <configuration>
+                                    <contextPath>/${webapp.name}</contextPath>
+                                    <webApp>${project.build.directory}/${webapp.name}</webApp>
+                                    <scanIntervalSeconds>10</scanIntervalSeconds>
+                                    <connectors>
+                                        <connector implementation="org.mortbay.jetty.nio.SelectChannelConnector">
+                                            <port>9090</port>
+                                            <maxIdleTime>60000</maxIdleTime>
+                                        </connector>
+                                    </connectors>
+                                </configuration>
+                            </execution>
+                        </executions>
+                        <dependencies>
+                            <dependency>
+                                <groupId>tk.skuro.alfresco</groupId>
+                                <artifactId>h2-support</artifactId>
+                                <version>1.1</version>
+                            </dependency>
+                            <dependency>
+                                <groupId>com.h2database</groupId>
+                                <artifactId>h2</artifactId>
+                                <version>1.3.158</version>
+                            </dependency>
+                        </dependencies>
+                    </plugin>
