@@ -1,6 +1,3 @@
-H2 Database support for Alfresco
---------------------------------
-
 It's always desirable to use an embedded DB for unit/integration
 testing your application. Alfresco 
 [doesn't ship with](https://issues.alfresco.com/jira/browse/ALF-3537)
