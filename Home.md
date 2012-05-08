@@ -10,6 +10,11 @@ leverage H2
 along with the standard PostgreSQL database configuration to enable
 such a useful feature.
 
+Current limitations
+-------------------
+
+Upgrade scripts are not provided, you will have to recreate the database from scratch when upgrading your Alfresco version.
+
 Compatibility with Alfresco
 ---------------------------
 
