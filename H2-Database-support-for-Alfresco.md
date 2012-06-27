@@ -16,8 +16,8 @@ Compatibility with Alfresco
 ---------------------------
 
 Depending on the version of Alfresco you're targeting, you should use
-different versions of the H2 support module. These are the currently
-tested versions of Alfresco and the correspondent module versions:
+different versions of the H2 support module. The following are the currently
+tested versions of Alfresco Enterprise and the correspondent module versions. Alfresco Community is not officially support, although there are high chances to find a `h2-support` version that works with your Alfresco Community edition.
 
 <table>
   <thead>
