@@ -12,7 +12,7 @@ Current limitations
 
 Upgrade scripts are not provided, you will have to recreate the database from scratch when upgrading your Alfresco version.
 
-Compatibility with Alfresco
+Alfresco Enterprise Support
 ---------------------------
 
 Depending on the version of Alfresco you're targeting, you should use
