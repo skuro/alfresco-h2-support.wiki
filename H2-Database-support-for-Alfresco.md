@@ -28,12 +28,20 @@ tested versions of Alfresco and the correspondent module versions:
   </thead>
   <tbody>
     <tr>
-      <td>v3.4.x</td>
-      <td>v1.1</td>
+      <td>v4.0.2</td>
+      <td>v1.4</td>
     </tr>
     <tr>
-      <td>v4.0.x</td>
+      <td>v4.0.1</td>
+      <td>v1.3</td>
+    </tr>
+    <tr>
+      <td>v4.0.0</td>
       <td>v1.2</td>
+    </tr>
+    <tr>
+      <td>v3.4.x</td>
+      <td>v1.1</td>
     </tr>
   </tbody>
 </table>
