@@ -91,7 +91,7 @@ If you have a custom Alfresco WAR project, and you want to start it on a Jetty a
         <Arg>jdbc/dataSource</Arg>
         <Arg>
             <New class="org.h2.jdbcx.JdbcDataSource">
-                <Set name="URL">jdbc:h2:${alfresco.data.location}/h2_data/${alfresco.db.name}</Set>
+                <Set name="URL">jdbc:h2:${alfresco.data.location}/h2_data/${alfresco.db.name};MVCC=true</Set>
                 <Set name="User">${alfresco.db.username}</Set>
                 <Set name="Password">${alfresco.db.password}</Set>
             </New>
