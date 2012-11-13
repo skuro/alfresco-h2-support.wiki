@@ -64,6 +64,10 @@ Although not officially supported, the following H2 Support and Alfresco Communi
   </thead>
   <tbody>
     <tr>
+      <td>v4.2.b</td>
+      <td>v1.5</td>
+    </tr>
+    <tr>
       <td>v4.0.d</td>
       <td>v1.2</td>
     </tr>
