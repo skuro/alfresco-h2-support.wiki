@@ -44,7 +44,11 @@ tested versions of Alfresco Enterprise and the correspondent module versions. Al
       <td>v1.2</td>
     </tr>
     <tr>
-      <td>v3.4.x</td>
+      <td>v3.4.12</td>
+      <td>v1.1.1</td>
+    </tr>
+    <tr>
+      <td>v3.4.0</td>
       <td>v1.1</td>
     </tr>
   </tbody>
