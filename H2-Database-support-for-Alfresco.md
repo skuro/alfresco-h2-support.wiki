@@ -89,7 +89,7 @@ Although not officially supported, the following H2 Support and Alfresco Communi
 Usage scenario
 --------------
 
-If you have a custom AMP project created using the [Maven Alfresco Archetypes](code.google.com/p/maven-alfresco-archetypes/) it will directly use this module when running e.g. `mvn integration-test -Pwebapp`.
+If you have a custom AMP project created using the [Maven Alfresco Archetypes](http://code.google.com/p/maven-alfresco-archetypes/) it will directly use this module when running e.g. `mvn integration-test -Pwebapp`.
 
 If you have a custom Alfresco WAR project, and you want to start it on a Jetty and make use of H2, you will need to:
 
