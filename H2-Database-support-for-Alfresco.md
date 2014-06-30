@@ -28,6 +28,10 @@ tested versions of Alfresco Enterprise and the correspondent module versions. Al
   </thead>
   <tbody>
     <tr>
+      <td>v4.1.6</td>
+      <td>v1.8</td>
+    </tr>
+    <tr>
       <td>v4.1.5</td>
       <td>v1.7</td>
     </tr>
