@@ -17,7 +17,9 @@ Alfresco Enterprise Support
 
 Depending on the version of Alfresco you're targeting, you should use
 different versions of the H2 support module. The following are the currently
-tested versions of Alfresco Enterprise and the correspondent module versions. Alfresco Community is not officially supported, although there are high chances to find a `h2-support` version that works with your Alfresco Community edition (see below)
+tested versions of Alfresco Enterprise and the correspondent module versions. Alfresco Community is not officially supported, although there are high chances to find a `h2-support` version that works with your Alfresco Community edition (see below).
+
+Since Alfresco 4.2.0, the intention is to keep the `h2-support` version in step with the Alfresco version.
 
 <table>
   <thead>
@@ -27,6 +29,14 @@ tested versions of Alfresco Enterprise and the correspondent module versions. Al
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td>v4.2.1</td>
+      <td>v4.2.1</td>
+    </tr>
+    <tr>
+      <td>v4.2.0</td>
+      <td>v4.2.0</td>
+    </tr>
     <tr>
       <td>v4.1.6</td>
       <td>v1.8</td>
