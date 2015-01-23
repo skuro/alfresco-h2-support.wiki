@@ -30,6 +30,10 @@ Since Alfresco 4.2.0, the intention is to keep the `h2-support` version in step 
   </thead>
   <tbody>
     <tr>
+      <td>v5.0</td>
+      <td>v5.0</td>
+    </tr>
+    <tr>
       <td>v4.2.1</td>
       <td>v4.2.1</td>
     </tr>
@@ -113,26 +117,24 @@ If you have a custom Alfresco WAR project, and you want to start it on a Jetty a
 
  * add the following `jetty-env.xml` file to `src/test/webapp`:
 
-`
+        <?xml version="1.0"?>
+        <!DOCTYPE Configure PUBLIC "-//Mort Bay Consulting//DTD Configure//EN" "http://jetty.mortbay.org/configure.dtd">
 
-    <?xml version="1.0"?>
-    <!DOCTYPE Configure PUBLIC "-//Mort Bay Consulting//DTD Configure//EN" "http://jetty.mortbay.org/configure.dtd">
+        <Configure class="org.mortbay.jetty.webapp.WebAppContext">
 
-    <Configure class="org.mortbay.jetty.webapp.WebAppContext">
-
-    <New id="myDataSource"
-         class="org.mortbay.jetty.plus.naming.Resource">
-        <Arg>jdbc/dataSource</Arg>
-        <Arg>
-            <New class="org.h2.jdbcx.JdbcDataSource">
-                <Set name="URL">jdbc:h2:${alfresco.data.location}/h2_data/${alfresco.db.name};MVCC=true</Set>
-                <Set name="User">${alfresco.db.username}</Set>
-                <Set name="Password">${alfresco.db.password}</Set>
+            <New id="myDataSource"
+                 class="org.mortbay.jetty.plus.naming.Resource">
+                <Arg>jdbc/dataSource</Arg>
+                <Arg>
+                    <New class="org.h2.jdbcx.JdbcDataSource">
+                        <Set name="URL">jdbc:h2:${alfresco.data.location}/h2_data/${alfresco.db.name};MVCC=true</Set>
+                        <Set name="User">${alfresco.db.username}</Set>
+                        <Set name="Password">${alfresco.db.password}</Set>
+                    </New>
+                </Arg>
             </New>
-        </Arg>
-    </New>
 
-    </Configure>
+        </Configure>
 
 
 * add the following snippet to your POM to start a jetty instance as part of the `integration test` phase on port 9090:
